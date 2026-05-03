@@ -6,6 +6,7 @@ const { URL } = require("node:url");
 const { DatabaseSync } = require("node:sqlite");
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || "0.0.0.0";
 const APP_SECRET = process.env.APP_SECRET || "local-dev-secret-change-me";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DATA_DIR = path.join(__dirname, "data");
@@ -943,6 +944,6 @@ async function handleRequest(req, res) {
 }
 
 const server = http.createServer(handleRequest);
-server.listen(PORT, () => {
-  console.log(`Team Task Manager running on http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Team Task Manager running on http://${HOST}:${PORT}`);
 });

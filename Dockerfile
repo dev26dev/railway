@@ -9,7 +9,6 @@ COPY public ./public
 RUN mkdir -p /app/data
 
 ENV NODE_ENV=production
-ENV PORT=8080
 
 EXPOSE 8080
 

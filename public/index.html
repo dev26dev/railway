@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Full-Stack Assignment</p>
+          <h1>Team Task Manager</h1>
+          <p class="subcopy">
+            Create projects, assign work, manage your team, and track progress
+            from one live dashboard.
+          </p>
+        </div>
+        <div class="hero-card" id="heroStatus">
+          <p class="hero-label">Workspace</p>
+          <strong id="heroRole">Not signed in</strong>
+          <span id="heroUser">Sign up to create the first admin account.</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel auth-panel" id="authPanel">
+          <div class="panel-header">
+            <h2>Access</h2>
+            <p>Use the first signup to create the admin account.</p>
+          </div>
+
+          <div class="auth-grid">
+            <form id="signupForm" class="form-card">
+              <h3>Create account</h3>
+              <label>
+                Name
+                <input type="text" name="name" required minlength="2" maxlength="80" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required minlength="8" />
+              </label>
+              <button type="submit">Sign up</button>
+            </form>
+
+            <form id="loginForm" class="form-card">
+              <h3>Login</h3>
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" required />
+              </label>
+              <button type="submit">Login</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="app-panel hidden" id="appPanel">
+          <div class="toolbar">
+            <div>
+              <h2>Workspace Dashboard</h2>
+              <p id="toolbarCopy">Track progress across projects and tasks.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="refreshButton" class="secondary">Refresh</button>
+              <button id="logoutButton">Logout</button>
+            </div>
+          </div>
+
+          <div class="cards" id="summaryCards"></div>
+
+          <div class="grid two-up">
+            <section class="panel inset">
+              <div class="section-head">
+                <h3>Projects</h3>
+                <span id="projectCountBadge" class="badge">0</span>
+              </div>
+              <form id="projectForm" class="inline-form admin-only hidden">
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="New project name"
+                  required
+                  maxlength="120"
+                />
+                <input
+                  type="text"
+                  name="description"
+                  placeholder="Short description"
+                  maxlength="240"
+                />
+                <button type="submit">Create project</button>
+              </form>
+              <div id="projectsList" class="stack-list"></div>
+            </section>
+
+            <section class="panel inset">
+              <div class="section-head">
+                <h3>Overdue Tasks</h3>
+                <span id="overdueBadge" class="badge danger">0</span>
+              </div>
+              <div id="overdueList" class="stack-list compact"></div>
+            </section>
+          </div>
+
+          <section class="panel inset hidden" id="projectDetailPanel">
+            <div class="detail-topline">
+              <div>
+                <p class="eyebrow">Project Detail</p>
+                <h3 id="projectTitle">Select a project</h3>
+                <p id="projectDescription" class="muted"></p>
+              </div>
+              <span id="projectMeta" class="badge">No project selected</span>
+            </div>
+
+            <div class="grid two-up project-grid">
+              <div class="subsection">
+                <div class="section-head">
+                  <h4>Team Members</h4>
+                  <span id="memberCountBadge" class="badge">0</span>
+                </div>
+                <form id="memberForm" class="inline-form admin-only hidden">
+                  <select id="memberSelect" name="userId" required></select>
+                  <button type="submit">Add member</button>
+                </form>
+                <div id="membersList" class="stack-list compact"></div>
+              </div>
+
+              <div class="subsection">
+                <div class="section-head">
+                  <h4>Create Task</h4>
+                  <span class="badge subtle">Admin only</span>
+                </div>
+                <form id="taskForm" class="stack-form admin-only hidden">
+                  <label>
+                    Title
+                    <input type="text" name="title" required maxlength="120" />
+                  </label>
+                  <label>
+                    Description
+                    <textarea name="description" rows="3" maxlength="400"></textarea>
+                  </label>
+                  <div class="task-row">
+                    <label>
+                      Priority
+                      <select name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                      </select>
+                    </label>
+                    <label>
+                      Due date
+                      <input type="datetime-local" name="dueDate" />
+                    </label>
+                  </div>
+                  <label>
+                    Assign to
+                    <select id="taskAssignSelect" name="assignedTo">
+                      <option value="">Unassigned</option>
+                    </select>
+                  </label>
+                  <button type="submit">Create task</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="section-head task-head">
+              <h4>Tasks</h4>
+              <span id="taskCountBadge" class="badge">0</span>
+            </div>
+            <div id="tasksTableWrap" class="table-wrap"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
